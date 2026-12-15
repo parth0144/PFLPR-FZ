@@ -1,0 +1,1314 @@
+==================================================
+goal = A_pflpr_cifar10
+device = mps
+device_id = 0
+dataset = Cifar10_dir0.3
+num_classes = 10
+model = CNN
+batch_size = 32
+local_learning_rate = 0.01
+learning_rate_decay = False
+learning_rate_decay_gamma = 0.99
+global_rounds = 100
+top_cnt = 100
+local_epochs = 1
+algorithm = PFLPRFZ
+join_ratio = 0.5
+random_join_ratio = False
+num_clients = 20
+prev = 0
+times = 3
+eval_gap = 5
+save_folder_name = items
+auto_break = False
+dlg_eval = False
+dlg_gap = 100
+batch_num_per_client = 2
+num_new_clients = 0
+fine_tuning_epoch_new = 0
+feature_dim = 512
+vocab_size = 80
+max_len = 200
+few_shot = 0
+client_drop_rate = 0.0
+train_slow_rate = 0.0
+send_slow_rate = 0.0
+time_select = False
+time_threthold = 10000
+beta = 0.0
+lamda = 1.0
+mu = 0.0
+K = 5
+p_learning_rate = 0.01
+M = 5
+itk = 4000
+alphaK = 1.0
+sigma = 1.0
+alpha = 1.0
+cw_tau = 20.0
+cw_mix_bias = 1
+agg_mode = pflpr
+noisy_client_ratio = 0.0
+label_noise_rate = 0.0
+noise_seed = 0
+class_metrics = False
+nonholder_lambda = 0.0
+fuzzy_gamma = 1.0
+plocal_epochs = 1
+tau = 1.0
+fine_tuning_epochs = 10
+dr_learning_rate = 0.0
+L = 1.0
+noise_dim = 512
+generator_learning_rate = 0.005
+hidden_dim = 512
+server_epochs = 1000
+localize_feature_extractor = False
+server_learning_rate = 1.0
+eta = 1.0
+rand_percent = 80
+layer_idx = 2
+mentee_learning_rate = 0.005
+T_start = 0.95
+T_end = 0.98
+momentum = 0.1
+kl_weight = 0.0
+first_stage_bound = 0
+fedcross_alpha = 0.99
+collaberative_model_select_strategy = 1
+==================================================
+
+============= Running time: 0th =============
+Creating server and clients ...
+FedAvgCNN(
+  (conv1): Sequential(
+    (0): Conv2d(3, 32, kernel_size=(5, 5), stride=(1, 1))
+    (1): ReLU(inplace=True)
+    (2): MaxPool2d(kernel_size=(2, 2), stride=(2, 2), padding=0, dilation=1, ceil_mode=False)
+  )
+  (conv2): Sequential(
+    (0): Conv2d(32, 64, kernel_size=(5, 5), stride=(1, 1))
+    (1): ReLU(inplace=True)
+    (2): MaxPool2d(kernel_size=(2, 2), stride=(2, 2), padding=0, dilation=1, ceil_mode=False)
+  )
+  (fc1): Sequential(
+    (0): Linear(in_features=1600, out_features=512, bias=True)
+    (1): ReLU(inplace=True)
+  )
+  (fc): Linear(in_features=512, out_features=10, bias=True)
+)
+
+Join ratio / total clients: 0.5 / 20
+Finished creating server and clients.
+[PFLPRFZ] class counts cover all training images: yes
+[PFLPRFZ] client support per class: [20, 19, 16, 17, 17, 14, 13, 12, 13, 10]
+[PFLPRFZ] under-represented classes (lowest client support): [9, 7, 6, 8]
+
+[PFLPRFZ] aggregation mode = pflpr, nonholder_lambda = 0.0
+
+-------------Round number: 0-------------
+
+Evaluate personalized models
+Averaged Train Loss: 2.3038
+Averaged Test Accuracy: 0.0928
+Averaged Test AUC: 0.4881
+Std Test Accuracy: 0.1181
+Std Test AUC: 0.1540
+Worst-class recall: 0.0000
+Mean recall on under-represented classes: 0.2373
+Macro-F1: 0.0309
+Worst-client accuracy: 0.0000
+------------------------- time cost ------------------------- 17.996201276779175
+------------------------- time cost ------------------------- 7.721852779388428
+------------------------- time cost ------------------------- 6.3488359451293945
+------------------------- time cost ------------------------- 8.02376914024353
+------------------------- time cost ------------------------- 7.26631498336792
+
+-------------Round number: 5-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.5816
+Averaged Test Accuracy: 0.4597
+Averaged Test AUC: 0.8256
+Std Test Accuracy: 0.2091
+Std Test AUC: 0.1978
+Worst-class recall: 0.0436
+Mean recall on under-represented classes: 0.6272
+Macro-F1: 0.4347
+Worst-client accuracy: 0.0000
+------------------------- time cost ------------------------- 15.31668996810913
+------------------------- time cost ------------------------- 8.423050880432129
+------------------------- time cost ------------------------- 8.45196008682251
+------------------------- time cost ------------------------- 6.503525733947754
+------------------------- time cost ------------------------- 7.049464225769043
+
+-------------Round number: 10-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.3139
+Averaged Test Accuracy: 0.5182
+Averaged Test AUC: 0.8961
+Std Test Accuracy: 0.1700
+Std Test AUC: 0.0580
+Worst-class recall: 0.0000
+Mean recall on under-represented classes: 0.7180
+Macro-F1: 0.4705
+Worst-client accuracy: 0.2619
+------------------------- time cost ------------------------- 13.82739806175232
+------------------------- time cost ------------------------- 5.950783967971802
+------------------------- time cost ------------------------- 7.2141242027282715
+------------------------- time cost ------------------------- 9.255995273590088
+------------------------- time cost ------------------------- 8.690211772918701
+
+-------------Round number: 15-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.2537
+Averaged Test Accuracy: 0.5122
+Averaged Test AUC: 0.8994
+Std Test Accuracy: 0.1645
+Std Test AUC: 0.0574
+Worst-class recall: 0.0000
+Mean recall on under-represented classes: 0.7290
+Macro-F1: 0.4771
+Worst-client accuracy: 0.2765
+------------------------- time cost ------------------------- 15.633194923400879
+------------------------- time cost ------------------------- 6.583915710449219
+------------------------- time cost ------------------------- 8.764031887054443
+------------------------- time cost ------------------------- 8.478385210037231
+------------------------- time cost ------------------------- 7.365118980407715
+
+-------------Round number: 20-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.2243
+Averaged Test Accuracy: 0.5434
+Averaged Test AUC: 0.9036
+Std Test Accuracy: 0.1647
+Std Test AUC: 0.0551
+Worst-class recall: 0.0000
+Mean recall on under-represented classes: 0.7367
+Macro-F1: 0.5117
+Worst-client accuracy: 0.2765
+------------------------- time cost ------------------------- 14.65647292137146
+------------------------- time cost ------------------------- 7.3625452518463135
+------------------------- time cost ------------------------- 7.76963210105896
+------------------------- time cost ------------------------- 7.873800992965698
+------------------------- time cost ------------------------- 7.170605182647705
+
+-------------Round number: 25-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.2036
+Averaged Test Accuracy: 0.5164
+Averaged Test AUC: 0.9053
+Std Test Accuracy: 0.1620
+Std Test AUC: 0.0550
+Worst-class recall: 0.0000
+Mean recall on under-represented classes: 0.7388
+Macro-F1: 0.4832
+Worst-client accuracy: 0.2765
+------------------------- time cost ------------------------- 15.730740785598755
+------------------------- time cost ------------------------- 7.39961314201355
+------------------------- time cost ------------------------- 6.170228958129883
+------------------------- time cost ------------------------- 6.862097978591919
+------------------------- time cost ------------------------- 8.854031801223755
+
+-------------Round number: 30-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1896
+Averaged Test Accuracy: 0.5320
+Averaged Test AUC: 0.9092
+Std Test Accuracy: 0.1637
+Std Test AUC: 0.0529
+Worst-class recall: 0.0451
+Mean recall on under-represented classes: 0.6927
+Macro-F1: 0.5061
+Worst-client accuracy: 0.2765
+------------------------- time cost ------------------------- 15.072125911712646
+------------------------- time cost ------------------------- 6.435564994812012
+------------------------- time cost ------------------------- 7.140399932861328
+------------------------- time cost ------------------------- 6.688127040863037
+------------------------- time cost ------------------------- 9.662715911865234
+
+-------------Round number: 35-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1734
+Averaged Test Accuracy: 0.5359
+Averaged Test AUC: 0.9098
+Std Test Accuracy: 0.1500
+Std Test AUC: 0.0534
+Worst-class recall: 0.0519
+Mean recall on under-represented classes: 0.6930
+Macro-F1: 0.5130
+Worst-client accuracy: 0.2853
+------------------------- time cost ------------------------- 13.931044816970825
+------------------------- time cost ------------------------- 6.647697925567627
+------------------------- time cost ------------------------- 7.921824932098389
+------------------------- time cost ------------------------- 7.059374094009399
+------------------------- time cost ------------------------- 7.112314939498901
+
+-------------Round number: 40-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1637
+Averaged Test Accuracy: 0.5982
+Averaged Test AUC: 0.9172
+Std Test Accuracy: 0.1823
+Std Test AUC: 0.0537
+Worst-class recall: 0.1259
+Mean recall on under-represented classes: 0.7730
+Macro-F1: 0.5812
+Worst-client accuracy: 0.2895
+------------------------- time cost ------------------------- 14.280505180358887
+------------------------- time cost ------------------------- 7.145846128463745
+------------------------- time cost ------------------------- 7.393590927124023
+------------------------- time cost ------------------------- 8.289967060089111
+------------------------- time cost ------------------------- 6.296743869781494
+
+-------------Round number: 45-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1492
+Averaged Test Accuracy: 0.5819
+Averaged Test AUC: 0.9169
+Std Test Accuracy: 0.1819
+Std Test AUC: 0.0541
+Worst-class recall: 0.0848
+Mean recall on under-represented classes: 0.7382
+Macro-F1: 0.5609
+Worst-client accuracy: 0.2853
+------------------------- time cost ------------------------- 13.6377592086792
+------------------------- time cost ------------------------- 7.993591785430908
+------------------------- time cost ------------------------- 6.953438758850098
+------------------------- time cost ------------------------- 7.035601854324341
+------------------------- time cost ------------------------- 8.193161010742188
+
+-------------Round number: 50-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1368
+Averaged Test Accuracy: 0.5685
+Averaged Test AUC: 0.9179
+Std Test Accuracy: 0.1346
+Std Test AUC: 0.0513
+Worst-class recall: 0.1152
+Mean recall on under-represented classes: 0.7047
+Macro-F1: 0.5514
+Worst-client accuracy: 0.2853
+------------------------- time cost ------------------------- 14.034607172012329
+------------------------- time cost ------------------------- 7.3285908699035645
+------------------------- time cost ------------------------- 7.560283899307251
+------------------------- time cost ------------------------- 8.616621017456055
+------------------------- time cost ------------------------- 8.426568984985352
+
+-------------Round number: 55-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1255
+Averaged Test Accuracy: 0.6062
+Averaged Test AUC: 0.9218
+Std Test Accuracy: 0.1563
+Std Test AUC: 0.0499
+Worst-class recall: 0.2195
+Mean recall on under-represented classes: 0.7407
+Macro-F1: 0.5954
+Worst-client accuracy: 0.2881
+------------------------- time cost ------------------------- 13.505955934524536
+------------------------- time cost ------------------------- 7.9293999671936035
+------------------------- time cost ------------------------- 8.453223943710327
+------------------------- time cost ------------------------- 7.912017345428467
+------------------------- time cost ------------------------- 8.292697191238403
+
+-------------Round number: 60-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1074
+Averaged Test Accuracy: 0.6191
+Averaged Test AUC: 0.9238
+Std Test Accuracy: 0.1564
+Std Test AUC: 0.0500
+Worst-class recall: 0.1737
+Mean recall on under-represented classes: 0.7801
+Macro-F1: 0.6043
+Worst-client accuracy: 0.2881
+------------------------- time cost ------------------------- 14.819698810577393
+------------------------- time cost ------------------------- 8.41019320487976
+------------------------- time cost ------------------------- 8.64111590385437
+------------------------- time cost ------------------------- 8.69244909286499
+------------------------- time cost ------------------------- 6.941881895065308
+
+-------------Round number: 65-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.0915
+Averaged Test Accuracy: 0.6270
+Averaged Test AUC: 0.9267
+Std Test Accuracy: 0.1563
+Std Test AUC: 0.0486
+Worst-class recall: 0.2222
+Mean recall on under-represented classes: 0.7542
+Macro-F1: 0.6173
+Worst-client accuracy: 0.2910
+------------------------- time cost ------------------------- 15.256825923919678
+------------------------- time cost ------------------------- 7.66850209236145
+------------------------- time cost ------------------------- 6.644287824630737
+------------------------- time cost ------------------------- 7.638658046722412
+------------------------- time cost ------------------------- 7.742805004119873
+
+-------------Round number: 70-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.0687
+Averaged Test Accuracy: 0.6312
+Averaged Test AUC: 0.9291
+Std Test Accuracy: 0.1664
+Std Test AUC: 0.0473
+Worst-class recall: 0.2135
+Mean recall on under-represented classes: 0.7491
+Macro-F1: 0.6203
+Worst-client accuracy: 0.3127
+------------------------- time cost ------------------------- 14.688195943832397
+------------------------- time cost ------------------------- 6.552924871444702
+------------------------- time cost ------------------------- 6.866930961608887
+------------------------- time cost ------------------------- 6.707687854766846
+------------------------- time cost ------------------------- 7.515426874160767
+
+-------------Round number: 75-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.0625
+Averaged Test Accuracy: 0.6371
+Averaged Test AUC: 0.9291
+Std Test Accuracy: 0.1404
+Std Test AUC: 0.0449
+Worst-class recall: 0.4108
+Mean recall on under-represented classes: 0.7714
+Macro-F1: 0.6336
+Worst-client accuracy: 0.3953
+------------------------- time cost ------------------------- 14.414788961410522
+------------------------- time cost ------------------------- 7.2890307903289795
+------------------------- time cost ------------------------- 7.065210819244385
+------------------------- time cost ------------------------- 7.596002101898193
+------------------------- time cost ------------------------- 6.569233179092407
+
+-------------Round number: 80-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.0417
+Averaged Test Accuracy: 0.6409
+Averaged Test AUC: 0.9304
+Std Test Accuracy: 0.1536
+Std Test AUC: 0.0446
+Worst-class recall: 0.3977
+Mean recall on under-represented classes: 0.7939
+Macro-F1: 0.6361
+Worst-client accuracy: 0.3319
+------------------------- time cost ------------------------- 14.869452953338623
+------------------------- time cost ------------------------- 6.274399042129517
+------------------------- time cost ------------------------- 6.987963914871216
+------------------------- time cost ------------------------- 7.761276960372925
+------------------------- time cost ------------------------- 7.636739730834961
+
+-------------Round number: 85-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.0234
+Averaged Test Accuracy: 0.6462
+Averaged Test AUC: 0.9334
+Std Test Accuracy: 0.1346
+Std Test AUC: 0.0421
+Worst-class recall: 0.2418
+Mean recall on under-represented classes: 0.7806
+Macro-F1: 0.6366
+Worst-client accuracy: 0.3799
+------------------------- time cost ------------------------- 14.020807981491089
+------------------------- time cost ------------------------- 6.497561931610107
+------------------------- time cost ------------------------- 8.90932822227478
+------------------------- time cost ------------------------- 6.452620029449463
+------------------------- time cost ------------------------- 6.937467098236084
+
+-------------Round number: 90-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.0070
+Averaged Test Accuracy: 0.6495
+Averaged Test AUC: 0.9332
+Std Test Accuracy: 0.1442
+Std Test AUC: 0.0435
+Worst-class recall: 0.2364
+Mean recall on under-represented classes: 0.7928
+Macro-F1: 0.6394
+Worst-client accuracy: 0.3319
+------------------------- time cost ------------------------- 15.826940059661865
+------------------------- time cost ------------------------- 7.351047992706299
+------------------------- time cost ------------------------- 6.620004892349243
+------------------------- time cost ------------------------- 7.4781670570373535
+------------------------- time cost ------------------------- 7.731348037719727
+
+-------------Round number: 95-------------
+
+Evaluate personalized models
+Averaged Train Loss: 0.9922
+Averaged Test Accuracy: 0.6452
+Averaged Test AUC: 0.9346
+Std Test Accuracy: 0.1521
+Std Test AUC: 0.0422
+Worst-class recall: 0.2377
+Mean recall on under-represented classes: 0.7586
+Macro-F1: 0.6357
+Worst-client accuracy: 0.3404
+------------------------- time cost ------------------------- 15.172926187515259
+------------------------- time cost ------------------------- 7.950144052505493
+------------------------- time cost ------------------------- 7.826280832290649
+------------------------- time cost ------------------------- 6.068540811538696
+------------------------- time cost ------------------------- 7.79351282119751
+
+-------------Round number: 100-------------
+
+Evaluate personalized models
+Averaged Train Loss: 0.9780
+Averaged Test Accuracy: 0.6504
+Averaged Test AUC: 0.9363
+Std Test Accuracy: 0.1317
+Std Test AUC: 0.0393
+Worst-class recall: 0.2687
+Mean recall on under-represented classes: 0.7866
+Macro-F1: 0.6440
+Worst-client accuracy: 0.4590
+------------------------- time cost ------------------------- 14.266846895217896
+
+Best accuracy.
+0.6503631638568668
+
+Average time cost per round.
+8.918249831199645
+File path: ../results/Cifar10_dir0.3_PFLPRFZ_A_pflpr_cifar10_0.h5
+
+============= Running time: 1th =============
+Creating server and clients ...
+FedAvgCNN(
+  (conv1): Sequential(
+    (0): Conv2d(3, 32, kernel_size=(5, 5), stride=(1, 1))
+    (1): ReLU(inplace=True)
+    (2): MaxPool2d(kernel_size=(2, 2), stride=(2, 2), padding=0, dilation=1, ceil_mode=False)
+  )
+  (conv2): Sequential(
+    (0): Conv2d(32, 64, kernel_size=(5, 5), stride=(1, 1))
+    (1): ReLU(inplace=True)
+    (2): MaxPool2d(kernel_size=(2, 2), stride=(2, 2), padding=0, dilation=1, ceil_mode=False)
+  )
+  (fc1): Sequential(
+    (0): Linear(in_features=1600, out_features=512, bias=True)
+    (1): ReLU(inplace=True)
+  )
+  (fc): Linear(in_features=512, out_features=10, bias=True)
+)
+
+Join ratio / total clients: 0.5 / 20
+Finished creating server and clients.
+[PFLPRFZ] class counts cover all training images: yes
+[PFLPRFZ] client support per class: [20, 19, 16, 17, 17, 14, 13, 12, 13, 10]
+[PFLPRFZ] under-represented classes (lowest client support): [9, 7, 6, 8]
+
+[PFLPRFZ] aggregation mode = pflpr, nonholder_lambda = 0.0
+
+-------------Round number: 0-------------
+
+Evaluate personalized models
+Averaged Train Loss: 2.3053
+Averaged Test Accuracy: 0.0963
+Averaged Test AUC: 0.4749
+Std Test Accuracy: 0.0878
+Std Test AUC: 0.1310
+Worst-class recall: 0.0000
+Mean recall on under-represented classes: 0.0201
+Macro-F1: 0.0346
+Worst-client accuracy: 0.0010
+------------------------- time cost ------------------------- 15.872153997421265
+------------------------- time cost ------------------------- 6.4999449253082275
+------------------------- time cost ------------------------- 7.730575799942017
+------------------------- time cost ------------------------- 7.867875814437866
+------------------------- time cost ------------------------- 7.5688629150390625
+
+-------------Round number: 5-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.5599
+Averaged Test Accuracy: 0.4812
+Averaged Test AUC: 0.8413
+Std Test Accuracy: 0.2084
+Std Test AUC: 0.1611
+Worst-class recall: 0.0013
+Mean recall on under-represented classes: 0.6380
+Macro-F1: 0.4481
+Worst-client accuracy: 0.0069
+------------------------- time cost ------------------------- 16.486374139785767
+------------------------- time cost ------------------------- 9.243274927139282
+------------------------- time cost ------------------------- 6.767535209655762
+------------------------- time cost ------------------------- 5.872277021408081
+------------------------- time cost ------------------------- 6.594197034835815
+
+-------------Round number: 10-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.3361
+Averaged Test Accuracy: 0.5070
+Averaged Test AUC: 0.8954
+Std Test Accuracy: 0.1709
+Std Test AUC: 0.0581
+Worst-class recall: 0.0000
+Mean recall on under-represented classes: 0.7430
+Macro-F1: 0.4732
+Worst-client accuracy: 0.2480
+------------------------- time cost ------------------------- 15.615220069885254
+------------------------- time cost ------------------------- 6.842813968658447
+------------------------- time cost ------------------------- 6.869597911834717
+------------------------- time cost ------------------------- 7.759098291397095
+------------------------- time cost ------------------------- 7.480581045150757
+
+-------------Round number: 15-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.2530
+Averaged Test Accuracy: 0.5132
+Averaged Test AUC: 0.9014
+Std Test Accuracy: 0.1636
+Std Test AUC: 0.0562
+Worst-class recall: 0.0000
+Mean recall on under-represented classes: 0.6476
+Macro-F1: 0.4826
+Worst-client accuracy: 0.2765
+------------------------- time cost ------------------------- 15.128580808639526
+------------------------- time cost ------------------------- 7.725348711013794
+------------------------- time cost ------------------------- 6.570472002029419
+------------------------- time cost ------------------------- 8.595356225967407
+------------------------- time cost ------------------------- 8.061800956726074
+
+-------------Round number: 20-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.2274
+Averaged Test Accuracy: 0.5273
+Averaged Test AUC: 0.9054
+Std Test Accuracy: 0.1704
+Std Test AUC: 0.0550
+Worst-class recall: 0.0034
+Mean recall on under-represented classes: 0.7168
+Macro-F1: 0.4952
+Worst-client accuracy: 0.2765
+------------------------- time cost ------------------------- 15.00508189201355
+------------------------- time cost ------------------------- 7.21063494682312
+------------------------- time cost ------------------------- 7.446319103240967
+------------------------- time cost ------------------------- 7.360584020614624
+------------------------- time cost ------------------------- 9.209951877593994
+
+-------------Round number: 25-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.2093
+Averaged Test Accuracy: 0.5511
+Averaged Test AUC: 0.9077
+Std Test Accuracy: 0.1692
+Std Test AUC: 0.0557
+Worst-class recall: 0.0162
+Mean recall on under-represented classes: 0.6698
+Macro-F1: 0.5257
+Worst-client accuracy: 0.2765
+------------------------- time cost ------------------------- 16.74092173576355
+------------------------- time cost ------------------------- 7.710870742797852
+------------------------- time cost ------------------------- 8.18158507347107
+------------------------- time cost ------------------------- 6.5763819217681885
+------------------------- time cost ------------------------- 6.957114934921265
+
+-------------Round number: 30-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1903
+Averaged Test Accuracy: 0.5433
+Averaged Test AUC: 0.9096
+Std Test Accuracy: 0.1696
+Std Test AUC: 0.0548
+Worst-class recall: 0.0054
+Mean recall on under-represented classes: 0.6783
+Macro-F1: 0.5156
+Worst-client accuracy: 0.2765
+------------------------- time cost ------------------------- 17.241414785385132
+------------------------- time cost ------------------------- 8.175901889801025
+------------------------- time cost ------------------------- 7.942239046096802
+------------------------- time cost ------------------------- 7.085756063461304
+------------------------- time cost ------------------------- 7.479493856430054
+
+-------------Round number: 35-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1794
+Averaged Test Accuracy: 0.5626
+Averaged Test AUC: 0.9140
+Std Test Accuracy: 0.1662
+Std Test AUC: 0.0538
+Worst-class recall: 0.0976
+Mean recall on under-represented classes: 0.7037
+Macro-F1: 0.5401
+Worst-client accuracy: 0.2765
+------------------------- time cost ------------------------- 14.361127853393555
+------------------------- time cost ------------------------- 6.813202142715454
+------------------------- time cost ------------------------- 7.811779022216797
+------------------------- time cost ------------------------- 7.896186113357544
+------------------------- time cost ------------------------- 6.549988031387329
+
+-------------Round number: 40-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1693
+Averaged Test Accuracy: 0.5649
+Averaged Test AUC: 0.9153
+Std Test Accuracy: 0.1551
+Std Test AUC: 0.0521
+Worst-class recall: 0.1434
+Mean recall on under-represented classes: 0.7054
+Macro-F1: 0.5489
+Worst-client accuracy: 0.2853
+------------------------- time cost ------------------------- 15.412070989608765
+------------------------- time cost ------------------------- 6.78818416595459
+------------------------- time cost ------------------------- 6.678762197494507
+------------------------- time cost ------------------------- 7.711872100830078
+------------------------- time cost ------------------------- 8.419463157653809
+
+-------------Round number: 45-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1545
+Averaged Test Accuracy: 0.5911
+Averaged Test AUC: 0.9181
+Std Test Accuracy: 0.1728
+Std Test AUC: 0.0536
+Worst-class recall: 0.1064
+Mean recall on under-represented classes: 0.7024
+Macro-F1: 0.5778
+Worst-client accuracy: 0.2853
+------------------------- time cost ------------------------- 16.2324481010437
+------------------------- time cost ------------------------- 7.577860116958618
+------------------------- time cost ------------------------- 8.015039920806885
+------------------------- time cost ------------------------- 7.782934665679932
+------------------------- time cost ------------------------- 7.4484498500823975
+
+-------------Round number: 50-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1428
+Averaged Test Accuracy: 0.5928
+Averaged Test AUC: 0.9197
+Std Test Accuracy: 0.1588
+Std Test AUC: 0.0497
+Worst-class recall: 0.1845
+Mean recall on under-represented classes: 0.7089
+Macro-F1: 0.5815
+Worst-client accuracy: 0.2924
+------------------------- time cost ------------------------- 14.049088954925537
+------------------------- time cost ------------------------- 8.060827732086182
+------------------------- time cost ------------------------- 8.168372869491577
+------------------------- time cost ------------------------- 7.360468864440918
+------------------------- time cost ------------------------- 7.560727119445801
+
+-------------Round number: 55-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1287
+Averaged Test Accuracy: 0.5971
+Averaged Test AUC: 0.9216
+Std Test Accuracy: 0.1751
+Std Test AUC: 0.0519
+Worst-class recall: 0.0552
+Mean recall on under-represented classes: 0.7360
+Macro-F1: 0.5746
+Worst-client accuracy: 0.2853
+------------------------- time cost ------------------------- 14.930656671524048
+------------------------- time cost ------------------------- 8.178364753723145
+------------------------- time cost ------------------------- 7.734931945800781
+------------------------- time cost ------------------------- 8.08367395401001
+------------------------- time cost ------------------------- 7.51355504989624
+
+-------------Round number: 60-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1077
+Averaged Test Accuracy: 0.6090
+Averaged Test AUC: 0.9245
+Std Test Accuracy: 0.1727
+Std Test AUC: 0.0503
+Worst-class recall: 0.1939
+Mean recall on under-represented classes: 0.7299
+Macro-F1: 0.5992
+Worst-client accuracy: 0.2853
+------------------------- time cost ------------------------- 14.892049074172974
+------------------------- time cost ------------------------- 7.167055130004883
+------------------------- time cost ------------------------- 6.700716018676758
+------------------------- time cost ------------------------- 7.680382966995239
+------------------------- time cost ------------------------- 7.614264249801636
+
+-------------Round number: 65-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.0988
+Averaged Test Accuracy: 0.6130
+Averaged Test AUC: 0.9253
+Std Test Accuracy: 0.1729
+Std Test AUC: 0.0488
+Worst-class recall: 0.3544
+Mean recall on under-represented classes: 0.7212
+Macro-F1: 0.6103
+Worst-client accuracy: 0.2966
+------------------------- time cost ------------------------- 15.416690111160278
+------------------------- time cost ------------------------- 6.454268932342529
+------------------------- time cost ------------------------- 7.915927171707153
+------------------------- time cost ------------------------- 7.664758920669556
+------------------------- time cost ------------------------- 7.09895396232605
+
+-------------Round number: 70-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.0822
+Averaged Test Accuracy: 0.6205
+Averaged Test AUC: 0.9270
+Std Test Accuracy: 0.1528
+Std Test AUC: 0.0469
+Worst-class recall: 0.4007
+Mean recall on under-represented classes: 0.7451
+Macro-F1: 0.6159
+Worst-client accuracy: 0.2853
+------------------------- time cost ------------------------- 14.121567010879517
+------------------------- time cost ------------------------- 7.85046911239624
+------------------------- time cost ------------------------- 6.513049840927124
+------------------------- time cost ------------------------- 9.22507905960083
+------------------------- time cost ------------------------- 7.94582986831665
+
+-------------Round number: 75-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.0652
+Averaged Test Accuracy: 0.6352
+Averaged Test AUC: 0.9291
+Std Test Accuracy: 0.1519
+Std Test AUC: 0.0467
+Worst-class recall: 0.2458
+Mean recall on under-represented classes: 0.7471
+Macro-F1: 0.6259
+Worst-client accuracy: 0.3573
+------------------------- time cost ------------------------- 14.128182888031006
+------------------------- time cost ------------------------- 6.854635000228882
+------------------------- time cost ------------------------- 7.885822057723999
+------------------------- time cost ------------------------- 6.67952299118042
+------------------------- time cost ------------------------- 8.255779027938843
+
+-------------Round number: 80-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.0529
+Averaged Test Accuracy: 0.6351
+Averaged Test AUC: 0.9308
+Std Test Accuracy: 0.1566
+Std Test AUC: 0.0447
+Worst-class recall: 0.2424
+Mean recall on under-represented classes: 0.7483
+Macro-F1: 0.6261
+Worst-client accuracy: 0.3686
+------------------------- time cost ------------------------- 15.590764045715332
+------------------------- time cost ------------------------- 6.872884035110474
+------------------------- time cost ------------------------- 8.997411966323853
+------------------------- time cost ------------------------- 6.394959211349487
+------------------------- time cost ------------------------- 8.981627941131592
+
+-------------Round number: 85-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.0320
+Averaged Test Accuracy: 0.6542
+Averaged Test AUC: 0.9339
+Std Test Accuracy: 0.1392
+Std Test AUC: 0.0422
+Worst-class recall: 0.2532
+Mean recall on under-represented classes: 0.7750
+Macro-F1: 0.6463
+Worst-client accuracy: 0.4496
+------------------------- time cost ------------------------- 15.098119974136353
+------------------------- time cost ------------------------- 6.865469217300415
+------------------------- time cost ------------------------- 8.386924982070923
+------------------------- time cost ------------------------- 6.826359748840332
+------------------------- time cost ------------------------- 6.388940811157227
+
+-------------Round number: 90-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.0222
+Averaged Test Accuracy: 0.6625
+Averaged Test AUC: 0.9350
+Std Test Accuracy: 0.1168
+Std Test AUC: 0.0401
+Worst-class recall: 0.3939
+Mean recall on under-represented classes: 0.7727
+Macro-F1: 0.6578
+Worst-client accuracy: 0.4574
+------------------------- time cost ------------------------- 13.636212825775146
+------------------------- time cost ------------------------- 7.013525009155273
+------------------------- time cost ------------------------- 8.382232904434204
+------------------------- time cost ------------------------- 7.805071830749512
+------------------------- time cost ------------------------- 6.543317079544067
+
+-------------Round number: 95-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.0057
+Averaged Test Accuracy: 0.6578
+Averaged Test AUC: 0.9354
+Std Test Accuracy: 0.1336
+Std Test AUC: 0.0389
+Worst-class recall: 0.2128
+Mean recall on under-represented classes: 0.7986
+Macro-F1: 0.6455
+Worst-client accuracy: 0.4411
+------------------------- time cost ------------------------- 14.956790924072266
+------------------------- time cost ------------------------- 8.198086023330688
+------------------------- time cost ------------------------- 7.95097279548645
+------------------------- time cost ------------------------- 8.637423992156982
+------------------------- time cost ------------------------- 5.91485595703125
+
+-------------Round number: 100-------------
+
+Evaluate personalized models
+Averaged Train Loss: 0.9863
+Averaged Test Accuracy: 0.6752
+Averaged Test AUC: 0.9381
+Std Test Accuracy: 0.1167
+Std Test AUC: 0.0376
+Worst-class recall: 0.3347
+Mean recall on under-represented classes: 0.7940
+Macro-F1: 0.6694
+Worst-client accuracy: 0.4630
+------------------------- time cost ------------------------- 16.319651126861572
+
+Best accuracy.
+0.6752182314919705
+
+Average time cost per round.
+9.06570681810379
+File path: ../results/Cifar10_dir0.3_PFLPRFZ_A_pflpr_cifar10_1.h5
+
+============= Running time: 2th =============
+Creating server and clients ...
+FedAvgCNN(
+  (conv1): Sequential(
+    (0): Conv2d(3, 32, kernel_size=(5, 5), stride=(1, 1))
+    (1): ReLU(inplace=True)
+    (2): MaxPool2d(kernel_size=(2, 2), stride=(2, 2), padding=0, dilation=1, ceil_mode=False)
+  )
+  (conv2): Sequential(
+    (0): Conv2d(32, 64, kernel_size=(5, 5), stride=(1, 1))
+    (1): ReLU(inplace=True)
+    (2): MaxPool2d(kernel_size=(2, 2), stride=(2, 2), padding=0, dilation=1, ceil_mode=False)
+  )
+  (fc1): Sequential(
+    (0): Linear(in_features=1600, out_features=512, bias=True)
+    (1): ReLU(inplace=True)
+  )
+  (fc): Linear(in_features=512, out_features=10, bias=True)
+)
+
+Join ratio / total clients: 0.5 / 20
+Finished creating server and clients.
+[PFLPRFZ] class counts cover all training images: yes
+[PFLPRFZ] client support per class: [20, 19, 16, 17, 17, 14, 13, 12, 13, 10]
+[PFLPRFZ] under-represented classes (lowest client support): [9, 7, 6, 8]
+
+[PFLPRFZ] aggregation mode = pflpr, nonholder_lambda = 0.0
+
+-------------Round number: 0-------------
+
+Evaluate personalized models
+Averaged Train Loss: 2.3053
+Averaged Test Accuracy: 0.0963
+Averaged Test AUC: 0.4749
+Std Test Accuracy: 0.0878
+Std Test AUC: 0.1310
+Worst-class recall: 0.0000
+Mean recall on under-represented classes: 0.0201
+Macro-F1: 0.0346
+Worst-client accuracy: 0.0010
+------------------------- time cost ------------------------- 16.04068398475647
+------------------------- time cost ------------------------- 7.942172288894653
+------------------------- time cost ------------------------- 7.6896750926971436
+------------------------- time cost ------------------------- 7.1210291385650635
+------------------------- time cost ------------------------- 7.866459846496582
+
+-------------Round number: 5-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.5876
+Averaged Test Accuracy: 0.4756
+Averaged Test AUC: 0.8674
+Std Test Accuracy: 0.1941
+Std Test AUC: 0.1241
+Worst-class recall: 0.0000
+Mean recall on under-represented classes: 0.7180
+Macro-F1: 0.4123
+Worst-client accuracy: 0.0016
+------------------------- time cost ------------------------- 15.06905484199524
+------------------------- time cost ------------------------- 8.616677045822144
+------------------------- time cost ------------------------- 8.480396032333374
+------------------------- time cost ------------------------- 5.640279054641724
+------------------------- time cost ------------------------- 7.446429014205933
+
+-------------Round number: 10-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.3415
+Averaged Test Accuracy: 0.4891
+Averaged Test AUC: 0.8949
+Std Test Accuracy: 0.1725
+Std Test AUC: 0.0542
+Worst-class recall: 0.0000
+Mean recall on under-represented classes: 0.7430
+Macro-F1: 0.4344
+Worst-client accuracy: 0.2480
+------------------------- time cost ------------------------- 15.668714046478271
+------------------------- time cost ------------------------- 7.786391973495483
+------------------------- time cost ------------------------- 8.814695119857788
+------------------------- time cost ------------------------- 6.8238489627838135
+------------------------- time cost ------------------------- 5.701533794403076
+
+-------------Round number: 15-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.2639
+Averaged Test Accuracy: 0.5118
+Averaged Test AUC: 0.9004
+Std Test Accuracy: 0.1643
+Std Test AUC: 0.0559
+Worst-class recall: 0.0000
+Mean recall on under-represented classes: 0.7176
+Macro-F1: 0.4771
+Worst-client accuracy: 0.2765
+------------------------- time cost ------------------------- 15.984699249267578
+------------------------- time cost ------------------------- 9.169003009796143
+------------------------- time cost ------------------------- 8.194517135620117
+------------------------- time cost ------------------------- 7.517913103103638
+------------------------- time cost ------------------------- 6.498058080673218
+
+-------------Round number: 20-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.2283
+Averaged Test Accuracy: 0.5311
+Averaged Test AUC: 0.9041
+Std Test Accuracy: 0.1690
+Std Test AUC: 0.0566
+Worst-class recall: 0.0000
+Mean recall on under-represented classes: 0.7168
+Macro-F1: 0.5000
+Worst-client accuracy: 0.2765
+------------------------- time cost ------------------------- 13.83122992515564
+------------------------- time cost ------------------------- 7.758496999740601
+------------------------- time cost ------------------------- 6.891013860702515
+------------------------- time cost ------------------------- 7.418529033660889
+------------------------- time cost ------------------------- 6.989684104919434
+
+-------------Round number: 25-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.2115
+Averaged Test Accuracy: 0.5427
+Averaged Test AUC: 0.9070
+Std Test Accuracy: 0.1709
+Std Test AUC: 0.0567
+Worst-class recall: 0.0013
+Mean recall on under-represented classes: 0.6706
+Macro-F1: 0.5146
+Worst-client accuracy: 0.2765
+------------------------- time cost ------------------------- 15.16578197479248
+------------------------- time cost ------------------------- 9.133275032043457
+------------------------- time cost ------------------------- 7.082734107971191
+------------------------- time cost ------------------------- 8.105507850646973
+------------------------- time cost ------------------------- 8.858034133911133
+
+-------------Round number: 30-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1930
+Averaged Test Accuracy: 0.5476
+Averaged Test AUC: 0.9106
+Std Test Accuracy: 0.1554
+Std Test AUC: 0.0535
+Worst-class recall: 0.0418
+Mean recall on under-represented classes: 0.6898
+Macro-F1: 0.5224
+Worst-client accuracy: 0.2765
+------------------------- time cost ------------------------- 15.270709991455078
+------------------------- time cost ------------------------- 8.08395004272461
+------------------------- time cost ------------------------- 7.968908071517944
+------------------------- time cost ------------------------- 5.959484100341797
+------------------------- time cost ------------------------- 7.792402029037476
+
+-------------Round number: 35-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1841
+Averaged Test Accuracy: 0.5484
+Averaged Test AUC: 0.9110
+Std Test Accuracy: 0.1593
+Std Test AUC: 0.0535
+Worst-class recall: 0.1003
+Mean recall on under-represented classes: 0.7074
+Macro-F1: 0.5280
+Worst-client accuracy: 0.2853
+------------------------- time cost ------------------------- 15.463776111602783
+------------------------- time cost ------------------------- 8.461867094039917
+------------------------- time cost ------------------------- 8.285439014434814
+------------------------- time cost ------------------------- 7.968369960784912
+------------------------- time cost ------------------------- 6.700306177139282
+
+-------------Round number: 40-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1674
+Averaged Test Accuracy: 0.5791
+Averaged Test AUC: 0.9159
+Std Test Accuracy: 0.1667
+Std Test AUC: 0.0532
+Worst-class recall: 0.0559
+Mean recall on under-represented classes: 0.6975
+Macro-F1: 0.5580
+Worst-client accuracy: 0.2853
+------------------------- time cost ------------------------- 15.411018133163452
+------------------------- time cost ------------------------- 7.756728887557983
+------------------------- time cost ------------------------- 7.735703945159912
+------------------------- time cost ------------------------- 8.74726676940918
+------------------------- time cost ------------------------- 6.988659858703613
+
+-------------Round number: 45-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1547
+Averaged Test Accuracy: 0.5593
+Averaged Test AUC: 0.9159
+Std Test Accuracy: 0.1453
+Std Test AUC: 0.0509
+Worst-class recall: 0.1939
+Mean recall on under-represented classes: 0.6657
+Macro-F1: 0.5499
+Worst-client accuracy: 0.2853
+------------------------- time cost ------------------------- 15.99117112159729
+------------------------- time cost ------------------------- 7.781391859054565
+------------------------- time cost ------------------------- 7.967931747436523
+------------------------- time cost ------------------------- 8.472912073135376
+------------------------- time cost ------------------------- 8.746994256973267
+
+-------------Round number: 50-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1464
+Averaged Test Accuracy: 0.5654
+Averaged Test AUC: 0.9182
+Std Test Accuracy: 0.1472
+Std Test AUC: 0.0477
+Worst-class recall: 0.2081
+Mean recall on under-represented classes: 0.6934
+Macro-F1: 0.5537
+Worst-client accuracy: 0.2853
+------------------------- time cost ------------------------- 14.568827152252197
+------------------------- time cost ------------------------- 6.628229856491089
+------------------------- time cost ------------------------- 8.40255618095398
+------------------------- time cost ------------------------- 8.973565340042114
+------------------------- time cost ------------------------- 7.7731218338012695
+
+-------------Round number: 55-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1254
+Averaged Test Accuracy: 0.5931
+Averaged Test AUC: 0.9203
+Std Test Accuracy: 0.1626
+Std Test AUC: 0.0504
+Worst-class recall: 0.1529
+Mean recall on under-represented classes: 0.6971
+Macro-F1: 0.5798
+Worst-client accuracy: 0.2853
+------------------------- time cost ------------------------- 15.649068832397461
+------------------------- time cost ------------------------- 8.633684873580933
+------------------------- time cost ------------------------- 9.07687497138977
+------------------------- time cost ------------------------- 7.331034183502197
+------------------------- time cost ------------------------- 7.221472978591919
+
+-------------Round number: 60-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1136
+Averaged Test Accuracy: 0.6127
+Averaged Test AUC: 0.9235
+Std Test Accuracy: 0.1589
+Std Test AUC: 0.0484
+Worst-class recall: 0.1778
+Mean recall on under-represented classes: 0.7806
+Macro-F1: 0.5950
+Worst-client accuracy: 0.2966
+------------------------- time cost ------------------------- 13.798319816589355
+------------------------- time cost ------------------------- 7.668066024780273
+------------------------- time cost ------------------------- 7.104027986526489
+------------------------- time cost ------------------------- 8.154059886932373
+------------------------- time cost ------------------------- 8.849400997161865
+
+-------------Round number: 65-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.1010
+Averaged Test Accuracy: 0.6089
+Averaged Test AUC: 0.9254
+Std Test Accuracy: 0.1629
+Std Test AUC: 0.0476
+Worst-class recall: 0.2438
+Mean recall on under-represented classes: 0.7192
+Macro-F1: 0.6016
+Worst-client accuracy: 0.3008
+------------------------- time cost ------------------------- 14.265131950378418
+------------------------- time cost ------------------------- 9.348782777786255
+------------------------- time cost ------------------------- 7.291892051696777
+------------------------- time cost ------------------------- 8.098099946975708
+------------------------- time cost ------------------------- 7.299543142318726
+
+-------------Round number: 70-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.0827
+Averaged Test Accuracy: 0.6238
+Averaged Test AUC: 0.9264
+Std Test Accuracy: 0.1686
+Std Test AUC: 0.0477
+Worst-class recall: 0.4211
+Mean recall on under-represented classes: 0.7295
+Macro-F1: 0.6185
+Worst-client accuracy: 0.3234
+------------------------- time cost ------------------------- 16.58605980873108
+------------------------- time cost ------------------------- 8.707022905349731
+------------------------- time cost ------------------------- 7.257756948471069
+------------------------- time cost ------------------------- 8.616491079330444
+------------------------- time cost ------------------------- 8.006350755691528
+
+-------------Round number: 75-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.0681
+Averaged Test Accuracy: 0.6152
+Averaged Test AUC: 0.9271
+Std Test Accuracy: 0.1525
+Std Test AUC: 0.0449
+Worst-class recall: 0.3085
+Mean recall on under-represented classes: 0.7564
+Macro-F1: 0.6082
+Worst-client accuracy: 0.3672
+------------------------- time cost ------------------------- 14.739877223968506
+------------------------- time cost ------------------------- 6.912337064743042
+------------------------- time cost ------------------------- 9.402463912963867
+------------------------- time cost ------------------------- 8.578779220581055
+------------------------- time cost ------------------------- 7.792049884796143
+
+-------------Round number: 80-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.0503
+Averaged Test Accuracy: 0.6526
+Averaged Test AUC: 0.9325
+Std Test Accuracy: 0.1389
+Std Test AUC: 0.0424
+Worst-class recall: 0.2545
+Mean recall on under-represented classes: 0.7736
+Macro-F1: 0.6443
+Worst-client accuracy: 0.4153
+------------------------- time cost ------------------------- 15.306068897247314
+------------------------- time cost ------------------------- 8.226966857910156
+------------------------- time cost ------------------------- 7.477846145629883
+------------------------- time cost ------------------------- 7.10190224647522
+------------------------- time cost ------------------------- 8.533544063568115
+
+-------------Round number: 85-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.0353
+Averaged Test Accuracy: 0.6580
+Averaged Test AUC: 0.9326
+Std Test Accuracy: 0.1334
+Std Test AUC: 0.0425
+Worst-class recall: 0.2458
+Mean recall on under-represented classes: 0.7987
+Macro-F1: 0.6478
+Worst-client accuracy: 0.4435
+------------------------- time cost ------------------------- 17.20726990699768
+------------------------- time cost ------------------------- 7.4173760414123535
+------------------------- time cost ------------------------- 7.571677923202515
+------------------------- time cost ------------------------- 8.72639012336731
+------------------------- time cost ------------------------- 9.704904079437256
+
+-------------Round number: 90-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.0196
+Averaged Test Accuracy: 0.6578
+Averaged Test AUC: 0.9345
+Std Test Accuracy: 0.1234
+Std Test AUC: 0.0411
+Worst-class recall: 0.3024
+Mean recall on under-represented classes: 0.8049
+Macro-F1: 0.6504
+Worst-client accuracy: 0.4186
+------------------------- time cost ------------------------- 15.35771894454956
+------------------------- time cost ------------------------- 7.789458274841309
+------------------------- time cost ------------------------- 6.615449666976929
+------------------------- time cost ------------------------- 7.020028829574585
+------------------------- time cost ------------------------- 7.247689962387085
+
+-------------Round number: 95-------------
+
+Evaluate personalized models
+Averaged Train Loss: 1.0020
+Averaged Test Accuracy: 0.6522
+Averaged Test AUC: 0.9350
+Std Test Accuracy: 0.1341
+Std Test AUC: 0.0402
+Worst-class recall: 0.2754
+Mean recall on under-represented classes: 0.8068
+Macro-F1: 0.6453
+Worst-client accuracy: 0.3743
+------------------------- time cost ------------------------- 16.49756693840027
+------------------------- time cost ------------------------- 8.332336902618408
+------------------------- time cost ------------------------- 7.477160930633545
+------------------------- time cost ------------------------- 9.062850952148438
+------------------------- time cost ------------------------- 9.434196949005127
+
+-------------Round number: 100-------------
+
+Evaluate personalized models
+Averaged Train Loss: 0.9837
+Averaged Test Accuracy: 0.6546
+Averaged Test AUC: 0.9370
+Std Test Accuracy: 0.1336
+Std Test AUC: 0.0389
+Worst-class recall: 0.3502
+Mean recall on under-represented classes: 0.7659
+Macro-F1: 0.6503
+Worst-client accuracy: 0.3616
+------------------------- time cost ------------------------- 19.393517017364502
+
+Best accuracy.
+0.6579596188445392
+
+Average time cost per round.
+9.410576963424683
+File path: ../results/Cifar10_dir0.3_PFLPRFZ_A_pflpr_cifar10_2.h5
+
+Average time cost: 931.37s.
+Length:  21
+Length:  21
+Length:  21
+std for best accuracy: 0.010399467005783338
+mean for best accuracy: 0.6611803380644589
+All done!
