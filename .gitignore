@@ -1,0 +1,16 @@
+# Python / OS
+.venv/
+**/.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Large or regenerable data (see README section 4)
+PFLlib/dataset/*/
+!PFLlib/dataset/utils/
+PFLlib/trainfree/feats/
+PFLlib/results/
+PFLlib/system/models/
+
+# Editor / tool caches
+.slingshot/
