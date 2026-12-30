@@ -71,6 +71,11 @@ class PFLPRFZ(PFLPR):
         self.nonholder_lambda = getattr(args, 'nonholder_lambda', 0.0)
         # gamma for the "smooth" control arm's r = exp(-gamma * dev / (1+supp))
         self.fuzzy_gamma = getattr(args, 'fuzzy_gamma', 1.0)
+        # sensitivity study: defaults reproduce the class constants above
+        self.support_bp = tuple(getattr(args, 'support_bp', self.SUPPORT_BREAKPOINTS))
+        self.dev_pct = list(getattr(args, 'dev_pct', [0.1, 0.5, 0.9]))
+        shift = getattr(args, 'rule_shift', 0.0)
+        self.rules = (self.RULES + shift).clamp(0.05, 1.0) if shift else self.RULES
 
         # id -> client, so we can pull sample_per_class for whoever was
         # actually sampled+uploaded this round (receive_models() only
@@ -120,6 +125,9 @@ class PFLPRFZ(PFLPR):
 
         print(f"\n[PFLPRFZ] aggregation mode = {self.agg_mode}, "
               f"nonholder_lambda = {self.nonholder_lambda}")
+        print(f"[PFLPRFZ] alpha = {self.alpha}, lamda = {args.lamda}, support_bp = {self.support_bp}, "
+              f"dev_pct = {self.dev_pct}, rules = {self.rules.tolist()}, "
+              f"hetero = {getattr(args, 'hetero_models', 0)}")
 
     # ------------------------------------------------------------------
     # Aggregation
@@ -222,13 +230,13 @@ class PFLPRFZ(PFLPR):
 
     def _fuzzy_reliability(self, support, deviation, class_idx, rules=None):
         if rules is None:
-            rules = self.RULES
+            rules = self.rules
         s = torch.log1p(support)
-        s_bp = torch.log1p(torch.tensor(self.SUPPORT_BREAKPOINTS))
+        s_bp = torch.log1p(torch.tensor(self.support_bp))
         mu_support = self._triangular_sets(s, *s_bp)  # (N, 3)
 
         if len(deviation) >= 3:
-            d_bp = torch.quantile(deviation, torch.tensor([0.1, 0.5, 0.9]))
+            d_bp = torch.quantile(deviation, torch.tensor(self.dev_pct))
             self._prev_dev_bp[class_idx] = d_bp
         else:
             d_bp = self._prev_dev_bp.get(

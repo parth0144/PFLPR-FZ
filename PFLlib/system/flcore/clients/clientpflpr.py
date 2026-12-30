@@ -1,3 +1,4 @@
+import copy
 import torch
 import numpy as np
 import time
@@ -16,6 +17,13 @@ class clientPFLPR(Client):
     """
     def __init__(self, args, id, train_samples, test_samples, **kwargs):
         super().__init__(args, id, train_samples, test_samples, **kwargs)
+
+        # mixed architectures: client k takes feature extractor k mod 4
+        if getattr(args, 'hetero_models', 0):
+            self.model.base = copy.deepcopy(args.hetero_bases[id % len(args.hetero_bases)])
+            self.optimizer = torch.optim.SGD(self.model.parameters(), lr=self.learning_rate)
+            self.learning_rate_scheduler = torch.optim.lr_scheduler.ExponentialLR(
+                optimizer=self.optimizer, gamma=args.learning_rate_decay_gamma)
 
         # weight of the prototype alignment loss in the joint loss (Eq. 6)
         self.lamda = args.lamda

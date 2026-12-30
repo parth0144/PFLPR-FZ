@@ -81,6 +81,13 @@ def run(args):
     for i in range(args.prev, args.times):
         print(f"\n============= Running time: {i}th =============")
         print("Creating server and clients ...")
+        # optional: make run i repeatable and identical across arms, including
+        # which clients are picked each round (off by default)
+        if args.run_seed >= 0:
+            import random
+            random.seed(args.run_seed + i)
+            np.random.seed(args.run_seed + i)
+            torch.manual_seed(args.run_seed + i)
         start = time.time()
 
         # Generate args.model
@@ -187,6 +194,12 @@ def run(args):
         print(args.model)
 
         # select algorithm
+        # mixed client architectures: PFLPR / PFLPRFZ clients take one each
+        if args.hetero_models:
+            assert args.algorithm in ("PFLPR", "PFLPRFZ") and "Cifar" in args.dataset
+            from flcore.trainmodel.hetero import build_bases
+            args.hetero_bases = build_bases(args.num_classes, args.device)
+
         if args.algorithm == "FedAvg":
             args.head = copy.deepcopy(args.model.fc)
             args.model.fc = nn.Identity()
@@ -499,6 +512,17 @@ if __name__ == "__main__":
                         choices=["count", "pflpr", "crisp", "fuzzy", "smooth",
                                  "crisp_log", "fuzzy_v2"],
                         help="Head aggregation rule for PFLPRFZ")
+    # Sensitivity study of the fuzzy arm (defaults = the paper's design)
+    parser.add_argument('-sbp', "--support_bp", type=float, nargs=3, default=[5.0, 25.0, 100.0],
+                        help="Support breakpoints in images (few / some / many)")
+    parser.add_argument('-dpc', "--dev_pct", type=float, nargs=3, default=[0.1, 0.5, 0.9],
+                        help="Deviation percentiles (close / moderate / far)")
+    parser.add_argument('-rsh', "--rule_shift", type=float, default=0.0,
+                        help="Added to all nine rule values, clipped to [0.05, 1]")
+    parser.add_argument('-rsd', "--run_seed", type=int, default=-1,
+                        help="Run i seeds python, numpy and torch with run_seed + i (-1 = off)")
+    # Mixed client architectures (CIFAR, PFLPR / PFLPRFZ)
+    parser.add_argument('-het', "--hetero_models", type=int, default=0)
     # Label noise on some clients (any algorithm): robustness test
     parser.add_argument('-ncr', "--noisy_client_ratio", type=float, default=0.0,
                         help="Share of clients whose training labels are noisy (0 = off)")
